@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mapa Escolar</title>
+    <meta name="viewport" content="initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <style>#map { height: 100vh; width: 100%; }</style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <script>
+      function initMap() {
+        const centro = { lat: -31.416, lng: -64.183 };
+        const map = new google.maps.Map(document.getElementById("map"), {
+          zoom: 14,
+          center: centro,
+        });
+        const marcadores = [
+          { nombre: "Escuela", posicion: { lat: -31.416, lng: -64.183 }, icono: "https://maps.google.com/mapfiles/ms/icons/red-dot.png" },
+          { nombre: "Plaza", posicion: { lat: -31.414, lng: -64.185 }, icono: "https://maps.google.com/mapfiles/ms/icons/green-dot.png" }
+        ];
+        marcadores.forEach((m) => {
+          const marker = new google.maps.Marker({
+            position: m.posicion,
+            map,
+            title: m.nombre,
+            icon: m.icono,
+          });
+          const info = new google.maps.InfoWindow({ content: `<strong>${m.nombre}</strong>` });
+          marker.addListener("click", () => { info.open(map, marker); });
+        });
+      }
+    </script>
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBmarkUOlPq_QbG9cuO1d2CfReNwza75Wo&callback=initMap"></script>
+  </body>
+</html>
